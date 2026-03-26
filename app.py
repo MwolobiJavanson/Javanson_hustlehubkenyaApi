@@ -5,10 +5,11 @@ import requests
 import datetime
 import base64
 from requests.auth import HTTPBasicAuth
-from flask_cors import CORS # Added for React connectivity
+from flask_cors import CORS 
+
 
 app = Flask(__name__)
-CORS(app) # Enable CORS so React (port 3000) can talk to Flask (port 5000)
+CORS(app) 
 app.config["UPLOAD_FOLDER"] = "static/images"
 
 # ==========================
@@ -125,6 +126,29 @@ def apply_job():
     connection.close()
 
     return jsonify({"message": "Applied successfully"})
+
+
+# ==========================
+# CONTACT US api
+# ==========================
+
+@app.route('/api/contact', methods=['POST'])
+def contact_form_route():
+    # 1. Capture the JSON data from the request
+    data = request.json
+    
+    
+    name = data.get('name')
+    email = data.get('email')
+    subject = data.get('subject')
+    message = data.get('message')
+
+    # 3. Simple validation check
+    if not name or not email or not message:
+        return jsonify({"error": "Please provide name, email, and message"}), 400
+
+    
+    return jsonify({"message": "Success! Your message has been received."})
 
 # ==========================
 # MPESA PAYMENT(stk_push)
