@@ -200,7 +200,7 @@ def stk_push():
 # =========================
 # RUN APP
 # ==========================
-if __name__ == "__main__":
-    if not os.path.exists("static/images"):
-        os.makedirs("static/images")
-    app.run(debug=True, port=5000)
+# if __name__ == "__main__":
+#     if not os.path.exists("static/images"):
+#         os.makedirs("static/images")
+#     app.run(debug=True, port=5000)
